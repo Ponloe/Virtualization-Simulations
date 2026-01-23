@@ -1,0 +1,68 @@
+{
+  "Steady Load": {
+    "ffd": {
+      "total_energy": 243658.2900283535,
+      "avg_power": 812.1943000945117,
+      "migrations": 37,
+      "overload_events": 62,
+      "sla_violation_rate": 20.666666666666668,
+      "method": "FFD"
+    },
+    "ml": {
+      "total_energy": 236284.56866931706,
+      "avg_power": 787.6152288977236,
+      "migrations": 39,
+      "overload_events": 43,
+      "sla_violation_rate": 14.333333333333334,
+      "method": "ML"
+    },
+    "improvements": {
+      "energy_savings": 3.0262550714684924,
+      "sla_improvement": 30.64516129032258
+    }
+  },
+  "Peak Load": {
+    "ffd": {
+      "total_energy": 240782.62355560518,
+      "avg_power": 802.6087451853506,
+      "migrations": 37,
+      "overload_events": 47,
+      "sla_violation_rate": 15.666666666666668,
+      "method": "FFD"
+    },
+    "ml": {
+      "total_energy": 242707.88799064414,
+      "avg_power": 809.0262933021471,
+      "migrations": 75,
+      "overload_events": 42,
+      "sla_violation_rate": 14.000000000000002,
+      "method": "ML"
+    },
+    "improvements": {
+      "energy_savings": -0.7995861190516302,
+      "sla_improvement": 10.638297872340425
+    }
+  },
+  "Variable Load": {
+    "ffd": {
+      "total_energy": 243807.92046016201,
+      "avg_power": 812.6930682005401,
+      "migrations": 37,
+      "overload_events": 58,
+      "sla_violation_rate": 19.333333333333332,
+      "method": "FFD"
+    },
+    "ml": {
+      "total_energy": 236177.57710086688,
+      "avg_power": 787.2585903362229,
+      "migrations": 43,
+      "overload_events": 34,
+      "sla_violation_rate": 11.333333333333332,
+      "method": "ML"
+    },
+    "improvements": {
+      "energy_savings": 3.1296535998066246,
+      "sla_improvement": 41.37931034482759
+    }
+  }
+}

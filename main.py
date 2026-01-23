@@ -101,6 +101,86 @@ class Datacenter:  # This is your Control Plane
                 return True
         return False  # No migration if no fit
 
+
+def plot_vm_details(datacenter, figsize=(14, 10)):
+    """
+    Plot detailed VM usage patterns and their host assignments.
+
+    Parameters:
+    - datacenter: The Datacenter object after simulation
+    - figsize: Figure size tuple
+    """
+    num_vms = len(datacenter.vms)
+
+    # Create subplots: one row for VM usage, one for host assignment
+    fig, axes = plt.subplots(2, 1, figsize=figsize)
+
+    # Plot 1: VM CPU Usage Over Time
+    ax1 = axes[0]
+    for vm in datacenter.vms:
+        if len(vm.usage_history) > 0:
+            ax1.plot(vm.usage_history, label=f'VM {vm.id} (max={vm.max_cpu})', linewidth=2)
+
+    ax1.set_title('Individual VM CPU Usage Over Time', fontsize=14, fontweight='bold')
+    ax1.set_xlabel('Time Step')
+    ax1.set_ylabel('CPU Usage')
+    ax1.legend(bbox_to_anchor=(1.05, 1), loc='upper left', fontsize=9)
+    ax1.grid(True, alpha=0.3)
+
+    # Plot 2: VM to Host Assignment Over Time (Heatmap-style)
+    ax2 = axes[1]
+
+    # Create a matrix showing which host each VM is on at each time step
+    # This requires tracking host assignments during simulation
+    # For now, show final placement as a bar chart
+
+    host_colors = plt.cm.Set3(np.linspace(0, 1, len(datacenter.hosts)))
+    vm_ids = []
+    vm_max_cpus = []
+    vm_hosts = []
+    host_color_map = []
+
+    for vm in datacenter.vms:
+        vm_ids.append(f'VM {vm.id}')
+        vm_max_cpus.append(vm.max_cpu)
+
+        # Find which host this VM is on
+        host_id = None
+        for host in datacenter.hosts:
+            if vm in host.vms:
+                host_id = host.id
+                break
+        vm_hosts.append(host_id if host_id is not None else -1)
+        host_color_map.append(host_colors[host_id] if host_id is not None else 'gray')
+
+    bars = ax2.bar(vm_ids, vm_max_cpus, color=host_color_map, edgecolor='black', linewidth=1.5)
+    ax2.set_title('Final VM Placement by Host', fontsize=14, fontweight='bold')
+    ax2.set_xlabel('Virtual Machine')
+    ax2.set_ylabel('Max CPU Allocation')
+    ax2.tick_params(axis='x', rotation=45)
+
+    # Add legend for hosts
+    legend_elements = [plt.Rectangle((0, 0), 1, 1, facecolor=host_colors[i],
+                                     edgecolor='black', label=f'Host {i}')
+                       for i in range(len(datacenter.hosts))]
+    ax2.legend(handles=legend_elements, loc='upper right')
+    ax2.grid(True, alpha=0.3, axis='y')
+
+    plt.tight_layout()
+    plt.show()
+
+    # Print summary statistics
+    print("\n=== VM Summary ===")
+    for vm in datacenter.vms:
+        if len(vm.usage_history) > 0:
+            avg_usage = np.mean(vm.usage_history)
+            max_usage = np.max(vm.usage_history)
+            min_usage = np.min(vm.usage_history)
+            host_id = next((h.id for h in datacenter.hosts if vm in h.vms), None)
+            print(f"VM {vm.id}: Max CPU={vm.max_cpu:5.1f}, "
+                  f"Avg Usage={avg_usage:5.1f}, Min={min_usage:5.1f}, Max={max_usage:5.1f}, "
+                  f"Host={host_id}")
+
 # Example Simulation Run
 dc = Datacenter(num_hosts=3, host_cpu=100, num_vms=8, vm_cpus=[20, 30, 25, 15]*2)
 steps = 50
@@ -124,3 +204,5 @@ ax[1].plot(dc.energy_history)
 ax[1].set_title('Total Energy Consumption Over Time')
 ax[1].set_ylabel('Power (W)')
 plt.show()
+
+plot_vm_details(dc)

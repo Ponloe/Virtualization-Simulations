@@ -1,0 +1,80 @@
+================================================================================
+VM CONSOLIDATION EXPERIMENT REPORT
+Generated: 2026-01-23 18:32:23
+================================================================================
+
+Configuration:
+  Hosts: 10
+  VMs: 25
+  Steps: 300
+  Consolidation Interval: 8
+
+SCENARIO RESULTS:
+================================================================================
+
+Steady Load:
+--------------------------------------------------------------------------------
+  FFD Baseline:
+    Total Energy: 243658.29 Wh
+    Avg Power: 812.19 W
+    SLA Violations: 62
+    SLA Violation Rate: 20.67%
+    Migrations: 37
+
+  ML-Enhanced:
+    Total Energy: 236284.57 Wh
+    Avg Power: 787.62 W
+    SLA Violations: 43
+    SLA Violation Rate: 14.33%
+    Migrations: 39
+
+  Improvements:
+    Energy Savings: 3.03%
+    SLA Improvement: 30.65%
+
+Peak Load:
+--------------------------------------------------------------------------------
+  FFD Baseline:
+    Total Energy: 240782.62 Wh
+    Avg Power: 802.61 W
+    SLA Violations: 47
+    SLA Violation Rate: 15.67%
+    Migrations: 37
+
+  ML-Enhanced:
+    Total Energy: 242707.89 Wh
+    Avg Power: 809.03 W
+    SLA Violations: 42
+    SLA Violation Rate: 14.00%
+    Migrations: 75
+
+  Improvements:
+    Energy Savings: -0.80%
+    SLA Improvement: 10.64%
+
+Variable Load:
+--------------------------------------------------------------------------------
+  FFD Baseline:
+    Total Energy: 243807.92 Wh
+    Avg Power: 812.69 W
+    SLA Violations: 58
+    SLA Violation Rate: 19.33%
+    Migrations: 37
+
+  ML-Enhanced:
+    Total Energy: 236177.58 Wh
+    Avg Power: 787.26 W
+    SLA Violations: 34
+    SLA Violation Rate: 11.33%
+    Migrations: 43
+
+  Improvements:
+    Energy Savings: 3.13%
+    SLA Improvement: 41.38%
+
+================================================================================
+SUMMARY STATISTICS:
+================================================================================
+Average Energy Savings: 1.79%
+Average SLA Improvement: 27.55%
+Combined Average: 14.67%
