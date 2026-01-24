@@ -1,0 +1,22 @@
+┌─────────────────────────────────────────────┐
+│         APPLICATION LAYER                    │
+│  (User VMs running workloads)               │ ← NOT my focus
+└─────────────────────────────────────────────┘
+                    ↕
+┌─────────────────────────────────────────────┐
+│         HYPERVISOR / VMM                     │
+│  (KVM, Xen, VMware ESXi)                    │ ← NOT my focus
+└─────────────────────────────────────────────┘
+                    ↕
+┌─────────────────────────────────────────────┐
+│    ★ CONTROL PLANE / ORCHESTRATION ★        │
+│  - VM Placement Decisions                   │
+│  - Live Migration Scheduler                 │ ← my FOCUS HERE
+│  - Resource Consolidation Logic             │
+│  - Energy Management                        │
+└─────────────────────────────────────────────┘
+                    ↕
+┌─────────────────────────────────────────────┐
+│         PHYSICAL INFRASTRUCTURE              │
+│  (Servers, Network, Storage)                │ ← we optimize usage
+└─────────────────────────────────────────────┘
