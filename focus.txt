@@ -17,6 +17,6 @@
 └─────────────────────────────────────────────┘
                     ↕
 ┌─────────────────────────────────────────────┐
-│         PHYSICAL INFRASTRUCTURE              │
+│         PHYSICAL INFRASTRUCTURE             │
 │  (Servers, Network, Storage)                │ ← we optimize usage
 └─────────────────────────────────────────────┘
